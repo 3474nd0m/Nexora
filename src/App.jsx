@@ -102,25 +102,44 @@ export default function App() {
 
       setProfileName(profileName.trim() || user.name);
       setProfileSaved(true);
-    } catch {
+    }f catch {
       setError("The image could not be saved. Please choose a smaller picture.");
     }
   }
 
   function chooseProfileImage(e) {
-    const file = e.target.files?.[0];
-    if (!file) return;
+  const file = e.target.files?.[0];
+  if (!file) return;
 
-    if (!file.type.startsWith("image/")) {
-      setError("Please choose an image file.");
-      return;
+  if (!file.type.startsWith("image/")) {
+    setError("Please select a valid image.");
+    return;
+  }
+
+  // Allow images up to 5 MB
+  if (file.size > 5 * 1024 * 1024) {
+    setError("Image must be smaller than 5 MB.");
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = () => {
+    const image = reader.result;
+
+    if (typeof image === "string") {
+      setProfileImage(image);
+      setProfileSaved(false);
+      setError("");
     }
+  };
 
-    if (file.size > 2 * 1024 * 1024) {
-      setError("Please choose an image smaller than 2 MB.");
-      return;
-    }
+  reader.onerror = () => {
+    setError("Unable to read this photo. Please try another one.");
+  };
 
+  reader.readAsDataURL(file);
+}
     const reader = new FileReader();
 
     reader.onload = () => {
