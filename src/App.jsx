@@ -139,7 +139,7 @@ export default function App() {
   };
 
   reader.readAsDataURL(file);
-}
+
     const reader = new FileReader();
 
     reader.onload = () => {
