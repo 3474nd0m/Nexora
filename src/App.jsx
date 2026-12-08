@@ -102,7 +102,7 @@ export default function App() {
 
       setProfileName(profileName.trim() || user.name);
       setProfileSaved(true);
-    }f catch {
+    } catch {
       setError("The image could not be saved. Please choose a smaller picture.");
     }
   }
